@@ -215,7 +215,25 @@ rightToggle.addEventListener('click', () => {
 const docModal = document.getElementById('docModal') as HTMLElement;
 const openDoc = () => docModal.classList.add('open');
 const closeDoc = () => docModal.classList.remove('open');
-document.getElementById('docBtn')?.addEventListener('click', openDoc);
+const docEasy = document.getElementById('docEasy') as HTMLElement;
+const docTech = document.getElementById('docTech') as HTMLElement;
+const tabEasy = document.getElementById('tabEasy') as HTMLButtonElement;
+const tabTech = document.getElementById('tabTech') as HTMLButtonElement;
+
+function showDoc(tab: 'easy' | 'tech'): void {
+  const easy = tab === 'easy';
+  docEasy.classList.toggle('shown', easy);
+  docTech.classList.toggle('shown', !easy);
+  tabEasy.classList.toggle('active', easy);
+  tabTech.classList.toggle('active', !easy);
+  const dlg = docModal.querySelector('.doc-dialog');
+  if (dlg) dlg.scrollTop = 0;
+}
+
+document.getElementById('docBtnEasy')?.addEventListener('click', () => { openDoc(); showDoc('easy'); });
+document.getElementById('docBtn')?.addEventListener('click', () => { openDoc(); showDoc('tech'); });
+tabEasy.addEventListener('click', () => showDoc('easy'));
+tabTech.addEventListener('click', () => showDoc('tech'));
 
 // data-tex を持つ要素を KaTeX で組版(.doc-eq は別行立て、それ以外はインライン)
 for (const el of Array.from(document.querySelectorAll<HTMLElement>('[data-tex]'))) {

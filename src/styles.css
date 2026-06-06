@@ -48,23 +48,31 @@ html, body {
   line-height: 1.25;
   letter-spacing: 0.02em;
 }
-.doc-btn {
+.doc-btns {
   flex: 0 0 auto;
-  width: 26px;
-  height: 26px;
-  margin-top: 2px;
-  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.doc-btn-pill {
+  padding: 5px 11px;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 50%;
+  border-radius: 8px;
   color: var(--accent);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-.doc-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.doc-btn-pill:not(.easy):hover { background: rgba(90, 124, 255, 0.2); }
+.doc-btn-pill.easy {
+  color: #9be8b8;
+  border-color: rgba(110, 210, 140, 0.45);
+}
+.doc-btn-pill.easy:hover { background: rgba(110, 210, 140, 0.18); }
 
 /* ---- 解説モーダル ---- */
 .doc-modal {
@@ -110,7 +118,92 @@ html, body {
   cursor: pointer;
 }
 .doc-close:hover { background: rgba(90, 124, 255, 0.3); }
-.doc-content { padding: 26px 30px 30px; }
+/* タブ */
+.doc-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 20px 30px 0;
+}
+.doc-tab {
+  padding: 7px 16px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.doc-tab:hover { color: var(--text); }
+.doc-tab.active { background: rgba(90, 124, 255, 0.22); border-color: var(--accent); color: var(--text); }
+.doc-tab.easy.active { background: rgba(110, 210, 140, 0.2); border-color: #7ee0a0; color: #dffbe8; }
+
+.doc-content { display: none; padding: 18px 30px 30px; }
+.doc-content.shown { display: block; }
+
+/* やさしい版 */
+.doc-content.easy p, .doc-content.easy li { font-size: 13.5px; line-height: 1.95; }
+.doc-content.easy h3 { color: #8ee6b0; }
+.doc-content.easy h4 { color: #b6e6c8; }
+.easy-fig {
+  margin: 14px 0;
+  padding: 12px 10px 8px;
+  background: #070912;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.easy-svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+.easy-cap { text-align: center; font-size: 11px; color: var(--muted); margin-top: 6px; }
+.easy-callout {
+  margin: 14px 0;
+  padding: 11px 15px;
+  background: rgba(110, 210, 140, 0.09);
+  border-left: 3px solid #7ee0a0;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #cfe7d8;
+}
+
+/* くわしい版の図・表・注記 */
+.doc-fig {
+  margin: 14px 0;
+  padding: 12px 10px 8px;
+  background: #070912;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.doc-svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
+.doc-figcap { text-align: center; font-size: 11px; color: var(--muted); margin-top: 6px; }
+.doc-note {
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: rgba(90, 124, 255, 0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: #c4ccf0;
+}
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.doc-table th, .doc-table td {
+  border: 1px solid var(--border);
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.doc-table th { background: rgba(90, 124, 255, 0.14); color: #d2d9f6; font-weight: 600; }
+.doc-table td { color: #bcc4ea; }
+.doc-table code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  color: #9fdcff;
+}
 .doc-content h2 {
   margin: 0 0 6px;
   font-size: 20px;
@@ -143,6 +236,29 @@ html, body {
   margin: 4px 0;
 }
 .doc-content b { color: #e6eaff; }
+.doc-content a {
+  color: #8fd2ff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(143, 210, 255, 0.35);
+  transition: color 0.15s, border-color 0.15s;
+}
+.doc-content a:hover { color: #c4e8ff; border-bottom-color: #c4e8ff; }
+
+/* GitHub リンクのバッジ風カード */
+.doc-repo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 11px 15px;
+  background: rgba(143, 210, 255, 0.07);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 13px;
+  color: #c8cff0;
+}
+.doc-repo .doc-repo-ico { font-size: 18px; line-height: 1; flex: 0 0 auto; }
+.doc-repo a { border-bottom: none; font-weight: 600; }
 /* KaTeX 別行立て数式 */
 .doc-eq {
   margin: 14px 0;
