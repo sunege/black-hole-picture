@@ -297,13 +297,16 @@
               <circle cx="180" cy="98" r="60" fill="#05060c" stroke="#8aa0ff" stroke-width="1.4"/>
               <circle cx="180" cy="98" r="60" fill="none" stroke="#6f9bff" stroke-opacity="0.5" stroke-dasharray="4 4"/>
               <text x="180" y="102" text-anchor="middle" fill="#6f78a6" font-size="12">まっ黒な影</text>
-              <path d="M36,38 C92,54 122,70 152,86" fill="none" stroke="#7ee0a0" stroke-width="2.3"/>
-              <polygon points="152,86 139,81 141,92" fill="#7ee0a0"/>
+              <!-- 入る光(緑):地平面へ吸い込まれる -->
+              <path d="M40,40 C84,54 108,66 132,80" fill="none" stroke="#7ee0a0" stroke-width="2.3"/>
+              <polygon points="132,80 119,78 124,70" fill="#7ee0a0"/>
               <text x="30" y="32" fill="#7ee0a0" font-size="11">入るのはOK</text>
-              <path d="M214,84 C236,70 250,62 266,54" fill="none" stroke="#ff6070" stroke-width="2.3"/>
-              <line x1="232" y1="58" x2="250" y2="76" stroke="#ff6070" stroke-width="2.6"/>
-              <line x1="250" y1="58" x2="232" y2="76" stroke="#ff6070" stroke-width="2.6"/>
-              <text x="244" y="44" fill="#ff6070" font-size="11">出られない</text>
+              <!-- 出ようとする光(赤):境界から外向き、×で阻まれる -->
+              <path d="M234,71 C252,62 268,54 286,44" fill="none" stroke="#ff6070" stroke-width="2.3"/>
+              <polygon points="286,44 278,54 273,45" fill="#ff6070"/>
+              <line x1="250" y1="50" x2="266" y2="66" stroke="#ff6070" stroke-width="2.6"/>
+              <line x1="266" y1="50" x2="250" y2="66" stroke="#ff6070" stroke-width="2.6"/>
+              <text x="262" y="34" fill="#ff6070" font-size="11">出られない</text>
               <text x="180" y="182" text-anchor="middle" fill="#c8cff0" font-size="13">事象の地平面 = 「ここから先は戻れない」境界</text>
             </svg>
           </div>
@@ -317,8 +320,8 @@
             <svg viewBox="0 0 340 200" class="easy-svg" role="img" aria-label="光子球">
               <circle cx="170" cy="96" r="38" fill="#05060c" stroke="#8aa0ff" stroke-width="1.3"/>
               <circle cx="170" cy="96" r="72" fill="none" stroke="#ffd27a" stroke-opacity="0.85" stroke-width="1.7" stroke-dasharray="5 5"/>
-              <path d="M232,68 A72,72 0 0,1 232,124" fill="none" stroke="#fff2c0" stroke-width="2.2"/>
-              <polygon points="232,124 244,119 236,131" fill="#fff2c0"/>
+              <path d="M211,37 A72,72 0 0,1 211,155" fill="none" stroke="#fff2c0" stroke-width="2.2"/>
+              <polygon points="211,155 219,143 225,152" fill="#fff2c0"/>
               <circle cx="242" cy="96" r="5" fill="#fff2c0"/>
               <text x="170" y="178" text-anchor="middle" fill="#c8cff0" font-size="13">光子球 = 光がぐるっと回れる場所</text>
               <text x="170" y="194" text-anchor="middle" fill="#8a93c0" font-size="11">この縁が明るい「光子リング」に見える</text>
@@ -343,6 +346,12 @@
               </defs>
               <ellipse cx="220" cy="92" rx="180" ry="46" fill="none" stroke="url(#diskg)" stroke-width="22"/>
               <circle cx="220" cy="92" r="30" fill="#05060c" stroke="#8aa0ff" stroke-width="1.3"/>
+              <!-- 回転方向:手前(下)は右へ・奥(上)は左へ → 左側が近づく(青)で整合 -->
+              <path d="M142,104 Q220,128 298,104" fill="none" stroke="#cfe0ff" stroke-width="2.2"/>
+              <polygon points="298,104 288,112 285,103" fill="#cfe0ff"/>
+              <path d="M298,80 Q220,56 142,80" fill="none" stroke="#cfe0ff" stroke-width="2.2"/>
+              <polygon points="142,80 152,72 155,81" fill="#cfe0ff"/>
+              <text x="118" y="158" fill="#cfe0ff" font-size="11">↻ ガスの回転</text>
               <text x="70" y="34" fill="#9fdcff" font-size="12">近づく側 → 青く明るい</text>
               <text x="284" y="158" fill="#e0a07a" font-size="12">遠ざかる側 → 赤く暗い</text>
               <text x="220" y="174" text-anchor="middle" fill="#8a93c0" font-size="11">降着円盤 = まわりを回る高温ガスの円ばん</text>
@@ -364,7 +373,7 @@
               <text x="110" y="185" text-anchor="middle" fill="#8a93c0" font-size="11">影はまん丸</text>
               <circle cx="330" cy="78" r="40" fill="#05060c" stroke="#8aa0ff" stroke-width="1.3"/>
               <path d="M276,50 A62,62 0 0,1 384,50" fill="none" stroke="#76e0ff" stroke-width="2"/>
-              <polygon points="384,50 373,44 373,57" fill="#76e0ff"/>
+              <polygon points="276,50 286,42 278,37" fill="#76e0ff"/>
               <text x="330" y="150" text-anchor="middle" fill="#c8cff0" font-size="12.5">回転あり</text>
               <text x="330" y="168" text-anchor="middle" fill="#8a93c0" font-size="11">(カー)</text>
               <text x="330" y="185" text-anchor="middle" fill="#8a93c0" font-size="11">まわりの時空を引きずる</text>
